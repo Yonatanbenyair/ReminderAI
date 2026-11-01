@@ -15,13 +15,15 @@
         Padding="30"
         Spacing="25"
         VerticalOptions="Center">
-        <!-- כותרת-->
+
+        <!-- כותרת -->
         <Label
             FontAttributes="Bold"
             FontSize="25"
             VerticalOptions="Center"
             Text="כניסה"
             TextColor="Black"/>
+
         <Border
             Padding="10"
             Stroke="Black"
@@ -34,9 +36,9 @@
                 Placeholder="Email"
                 PlaceholderColor="Black"
                 TextColor="Black"
-                ReturnType="Go">
-            </Entry>
+                ReturnType="Go"/>
         </Border>
+
         <Border
             Stroke="Black"
             StrokeShape="RoundRectangle 8"
@@ -47,6 +49,7 @@
                 VerticalOptions="Center">
                 <Entry
                     x:Name="PasswordEntry"
+                    Grid.Column="0"
                     BackgroundColor="Transparent"
                     FontSize="18"
                     IsPassword="True"
@@ -55,16 +58,21 @@
                     PlaceholderColor="Black"
                     VerticalOptions="Center"/>
                 <Button
-                    x:Name="TogglePassordButton"                  
+                    x:Name="TogglePasswordButton"
+                    Grid.Column="1"
                     Margin="5,0,0,0"
                     Padding="0"
                     BackgroundColor="Transparent"
                     FontSize="24"
                     HorizontalOptions="End"
+                    Text="&#xe8f4;"
+                    FontFamily="MyMaterialIcons"
                     TextColor="White"
-                    VerticalOptions="Center"/>
+                    VerticalOptions="Center"
+                    Clicked="TogglePasswordButton_Clicked"/>
             </Grid>
         </Border>
+
         <Button
             CornerRadius="8"
             FontSize="18"
@@ -72,6 +80,7 @@
             IsEnabled="False"
             Text="חיבור"
             TextColor="Black"/>
+
         <Label
             x:Name="errorLbl"
             FontSize="45"
