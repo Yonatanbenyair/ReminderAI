@@ -4,6 +4,9 @@
              xmlns:views="clr-namespace:ReminderAI.Views"
              x:Class="ReminderAI.Views.NewPage1"
              Title="NewPage1">
+    
+    
+    
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Offset="0.0" Color="LightCyan"/>
@@ -31,7 +34,7 @@
             StrokeShape="RoundRectangle 8"
             StrokeThickness="1">
             <Entry
-                x:Name="UsernameEntry"
+                Text="{Binding UserName}"
                 Keyboard="Email"
                 FontSize="18"
                 Placeholder="Email"
@@ -49,7 +52,7 @@
                 ColumnDefinitions="*,Auto"
                 VerticalOptions="Center">
                 <Entry
-                    x:Name="PasswordEntry"
+                    Text="{Binding UserPassword}"
                     Grid.Column="0"
                     BackgroundColor="Transparent"
                     FontSize="18"
@@ -78,7 +81,7 @@
             CornerRadius="8"
             FontSize="18"
             HeightRequest="50"
-            IsEnabled="False"
+            IsEnabled="{Binding IsSignInButtonEnabled}"
             Text="חיבור"
             TextColor="Black"/>
 

@@ -5,8 +5,15 @@ public partial class NewPage1 : ContentPage
 	private bool _entryAsPassword;
 	private string _userName;
 	private string _password;
+	private bool _isDebugMode = true; // Set this to false in production
+	private DBMokup _dbMokup;
 
-	public string UserName
+    public bool IsSignInButtonEnable
+	{
+		get => !(string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(UserPassword));
+    }
+
+    public string UserName
 	{
 		get => _userName;
 		set
@@ -14,8 +21,9 @@ public partial class NewPage1 : ContentPage
 			if (_userName != value)
 			{
 				_userName = value;
-				OnPropertyChanged();
-			}
+				OnPropertyChanged(nameof(UserName));
+				OnPropertyChanged(nameof(IsSignInButtonEnable));
+            }
 		}
     }
 
@@ -32,19 +40,39 @@ public partial class NewPage1 : ContentPage
 		}
     }
 
-
+	public string UserPassword
+	{
+		get => _password;
+		set
+		{
+			if (_password != value)
+			{
+				_password = value;
+				OnPropertyChanged(nameof(UserPassword));
+                OnPropertyChanged(nameof(IsSignInButtonEnable));
+            }
+        }
+    }
 
     public NewPage1()
 	{
 		InitializeComponent();
 		BindingContext = this;
 		EntryAsPassword = true; // Set the initial state of the Entry as password
+
+		_dbMokup = new DBMokup();
+
+		if(_isDebugMode)
+		{
+			UserName = "Yonatan";
+			UserPassword = "password123";
+        }
     }
 
     private void TogglePasswordButton_Clicked(object sender, EventArgs e)
     {
         var visBtn = sender as Button;
-        if (PasswordEntry.IsPassword)
+        if (EntryAsPassword)
             visBtn!.Text = FontHelper.CLOSED_EYE_ICON;
         else
             visBtn!.Text = FontHelper.OPEN_EYE_ICON;
