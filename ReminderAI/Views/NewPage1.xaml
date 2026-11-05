@@ -83,7 +83,8 @@
             HeightRequest="50"
             IsEnabled="{Binding IsSignInButtonEnabled}"
             Text="חיבור"
-            TextColor="Black"/>
+            TextColor="Black"
+            Clicked="Button_Clicked"/>
 
         <Label
             x:Name="errorLbl"

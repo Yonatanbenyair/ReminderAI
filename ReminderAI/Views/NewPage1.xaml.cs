@@ -1,3 +1,5 @@
+using ReminderAI.Service;
+
 namespace ReminderAI.Views;
 
 public partial class NewPage1 : ContentPage
@@ -77,5 +79,10 @@ public partial class NewPage1 : ContentPage
         else
             visBtn!.Text = FontHelper.OPEN_EYE_ICON;
         EntryAsPassword = !EntryAsPassword;
+    }
+
+    private void Button_Clicked(object sender, EventArgs e)
+    {
+
     }
 }
