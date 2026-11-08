@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:views="clr-namespace:ReminderAI.Views"
+             xmlns:views="clr-namespace:ReminderAI.ViewModels"
              x:Class="ReminderAI.Views.NewPage1"
              Title="NewPage1">
     
@@ -62,7 +62,6 @@
                     PlaceholderColor="Black"
                     VerticalOptions="Center"/>
                 <Button
-                    x:Name="TogglePasswordButton"
                     Grid.Column="1"
                     Margin="5,0,0,0"
                     Padding="0"
@@ -72,8 +71,8 @@
                     Text="&#xe8f4;"
                     FontFamily="MyMaterialIcons"
                     TextColor="White"
-                    VerticalOptions="Center"
-                    Clicked="TogglePasswordButton_Clicked"/>
+                    VerticalOptions="Center"Clicked="TogglePasswordButton_Clicked"
+                    Command="{Binding TogglePasswordCommand}"/>
             </Grid>
         </Border>
 
@@ -84,7 +83,8 @@
             IsEnabled="{Binding IsSignInButtonEnabled}"
             Text="חיבור"
             TextColor="Black"
-            Clicked="Button_Clicked"/>
+            Clicked="OnSignInButtonClicked"
+            Command="{Binding TogglePasswordCommand}"/>
 
         <Label
             x:Name="errorLbl"

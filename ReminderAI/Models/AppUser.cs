@@ -8,7 +8,7 @@ namespace ReminderAI.Models
 {
     public class AppUser
     {
-        public string UserEmail { get; set; }
-        public string UserPassword { get; set; }
+        public string? UserEmail { get; set; }
+        public string? UserPassword { get; set; }
     }
 }
