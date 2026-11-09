@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:ReminderAI.ViewModels"
              x:Class="ReminderAI.Views.NewPage1"
+             x:DataType="views:SignInViewModel"
              Title="NewPage1">
     
     
@@ -71,7 +72,8 @@
                     Text="&#xe8f4;"
                     FontFamily="MyMaterialIcons"
                     TextColor="White"
-                    VerticalOptions="Center"Clicked="TogglePasswordButton_Clicked"
+                    VerticalOptions="Center"
+                    Clicked="TogglePasswordButton_Clicked"
                     Command="{Binding TogglePasswordCommand}"/>
             </Grid>
         </Border>

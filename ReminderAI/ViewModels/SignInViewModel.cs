@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
 using ReminderAI.Helpers;
 using System;
 using System.Collections.Generic;
@@ -14,10 +15,11 @@ namespace ReminderAI.ViewModels
         private string _userName;
         private string _password;
         private bool _isDebugMode = true; // Set this to false in production
-        private DBMokup _dbMokup;
         private bool _isMessageLableVisible;
         private string _messageText;
         private Color _messageColor;
+        private bool _isDebugMode => true;
+        private DBMokup? _dBMokup;
 
         public bool IsSignInButtonEnable
         {
@@ -105,8 +107,8 @@ namespace ReminderAI.ViewModels
             }
         }
 
-        public ICommandMapper ShowPasswordCommand { get; }
-        public ICommandMapper SignInCommand { get; }
+        public ICommand ShowPasswordCommand { get; }
+        public ICommand SignInCommand { get; }
         
         public SignInViewModel()
         {
@@ -114,7 +116,7 @@ namespace ReminderAI.ViewModels
             SignInCommand = new Command(OnSignInButtonClicked);
         }
 
-        private void OnTogglePasswordButton_Clicked(object sender, EventArgs e)
+        void OnTogglePasswordButton_Clicked()
         {
             //var visBtn = sender as Button;
             //if (EntryAsPassword)
@@ -124,7 +126,7 @@ namespace ReminderAI.ViewModels
             //EntryAsPassword = !EntryAsPassword;
         }
 
-        void OnSignInButtonClicked(object sender, EventArgs e)
+        void OnSignInButtonClicked()
         {
             //var btn = sender as Button;
 
