@@ -1,5 +1,6 @@
 ﻿using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
+using ReminderAI.Services;
 using ReminderAI.Helpers;
 using System;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ namespace ReminderAI.ViewModels
         private bool _isMessageLableVisible;
         private string _messageText;
         private Color _messageColor;
-        private bool _isDebugMode => true;
+        private bool isDebugMode => true;
         private DBMokup? _dBMokup;
 
         public bool IsSignInButtonEnable
