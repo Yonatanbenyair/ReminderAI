@@ -19,13 +19,24 @@ namespace ReminderAI.ViewModels
         private bool _isMessageLableVisible;
         private string _messageText;
         private Color _messageColor;
-        private bool isDebugMode => true;
+        private string _togglePasswordButtonText;
         private DBMokup? _dBMokup;
+        
 
-        public bool IsSignInButtonEnable
+        public string TogglePasswordButtonText
         {
-            get => !(string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(UserPassword));
+            get => _togglePasswordButtonText;
+            set
+            {
+                if (_togglePasswordButtonText != value)
+                {
+                    _togglePasswordButtonText = value;
+                    OnPropertyChanged(nameof(TogglePasswordButtonText));
+                }
+            }
         }
+
+       
 
         public string UserName
         {
@@ -36,7 +47,7 @@ namespace ReminderAI.ViewModels
                 {
                     _userName = value;
                     OnPropertyChanged(nameof(UserName));
-                    OnPropertyChanged(nameof(IsSignInButtonEnable));
+                    (SignInCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
@@ -63,7 +74,7 @@ namespace ReminderAI.ViewModels
                 {
                     _password = value;
                     OnPropertyChanged(nameof(UserPassword));
-                    OnPropertyChanged(nameof(IsSignInButtonEnable));
+                    (SignInCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
@@ -80,7 +91,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
 
         public string MessageText
         {
@@ -108,43 +118,64 @@ namespace ReminderAI.ViewModels
             }
         }
 
+
+        // ICommand properties for the buttons
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignInCommand { get; }
-        
+
+
+        //Methods
         public SignInViewModel()
         {
             ShowPasswordCommand = new Command(OnTogglePasswordButton_Clicked);
-            SignInCommand = new Command(OnSignInButtonClicked);
+            //ShowPasswordCommand= new Command(() =>
+            //{
+            //    if(EntryAsPassword)
+            //        TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
+            //    else
+            //        TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
+            //    EntryAsPassword = !EntryAsPassword;
+
+            //});
+            SignInCommand = new Command(OnSignInButtonClicked, CanSignIn);
+
+            TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
+            EntryAsPassword = true; // Set the initial state of the Entry as password
+            _dBMokup = new DBMokup();
+
+            if(_isDebugMode)
+            {
+                UserName = "yonatan";
+                UserPassword = "password123";
+            }             
         }
 
         void OnTogglePasswordButton_Clicked()
         {
-            //var visBtn = sender as Button;
-            //if (EntryAsPassword)
-            //    visBtn!.Text = FontHelper.CLOSED_EYE_ICON;
-            //else
-            //    visBtn!.Text = FontHelper.OPEN_EYE_ICON;
-            //EntryAsPassword = !EntryAsPassword;
+            TogglePasswordButtonText = EntryAsPassword ? FontHelper.OPEN_EYE_ICON : FontHelper.CLOSED_EYE_ICON;
+            EntryAsPassword = !EntryAsPassword;
         }
 
         void OnSignInButtonClicked()
         {
-            //var btn = sender as Button;
+            if (_dBMokup!.IsExist(UserName, UserPassword))
+            {
+                MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
+                MessageColor = Colors.Green;
+                //Show a success message or navigate to the next page
+            }
+            else
+            {
+                MessageText = MessagesHelper.SIGNINERRORMESSAGE;
+                MessageColor = Colors.Red;
+                //DisplayAlert("Error", "Invalid username or password.", "OK");
+            }
+            IsMessageLableVisible = true;
+        }
 
-
-            //if (_dbMokup.isExist(UserName, UserPassword))
-            //{
-            //    MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
-            //    MessageColor = Colors.Green;
-            //    //Show a success message or navigate to the next page
-            //}
-            //else
-            //{
-            //    MessageText = MessagesHelper.SIGNINERRORMESSAGE;
-            //    MessageColor = Colors.Red;
-            //    //DisplayAlert("Error", "Invalid username or password.", "OK");
-            //}
-            //IsMessageLableVisible = true;
+        private bool CanSignIn()
+        {
+            return !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(UserPassword);
         }
     }
 }

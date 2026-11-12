@@ -69,12 +69,11 @@
                     BackgroundColor="Transparent"
                     FontSize="24"
                     HorizontalOptions="End"
-                    Text="&#xe8f4;"
+                    Text="{Binding TogglePasswordButtonText}"
                     FontFamily="MyMaterialIcons"
                     TextColor="White"
-                    VerticalOptions="Center"
-                    Clicked="TogglePasswordButton_Clicked"
-                    Command="{Binding TogglePasswordCommand}"/>
+                    VerticalOptions="Center"                  
+                    Command="{Binding ShowPasswordCommand}"/>
             </Grid>
         </Border>
 
@@ -82,10 +81,8 @@
             CornerRadius="8"
             FontSize="18"
             HeightRequest="50"
-            IsEnabled="{Binding IsSignInButtonEnabled}"
             Text="חיבור"
             TextColor="Black"
-            Clicked="OnSignInButtonClicked"
             Command="{Binding TogglePasswordCommand}"/>
 
         <Label
