@@ -3,11 +3,11 @@ using ReminderAI.Helpers;
 using ReminderAI.ViewModels;
 namespace ReminderAI.Views;
 
-public partial class NewPage1 : ContentPage
+public partial class SignIn : ContentPage
 {
 	
 
-    public NewPage1()
+    public SignIn()
 	{
 		InitializeComponent();
 		BindingContext = new SignInViewModel();
