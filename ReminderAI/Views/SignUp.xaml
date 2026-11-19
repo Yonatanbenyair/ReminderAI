@@ -3,10 +3,110 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReminderAI.Views.SignUp"
              Title="SignUp">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-</ContentPage>
+    <ContentPage.Background >
+        <LinearGradientBrush StartPoint =" 0,0 " EndPoint =" 1,1 ">
+            <GradientStop Offset =" 0.0 " Color ="#004FF9"/>
+            <GradientStop Offset =" 1.0 " Color ="#FFF94C"/>
+        </LinearGradientBrush >
+    </ContentPage.Background >
+    
+    <Grid
+        RowDefinitions ="*, 4*,*"
+        ColumnDefinitions ="*, 8*,*">
+
+        <HorizontalStackLayout
+            Grid.Column =" 1"
+            HorizontalOptions ="Center"
+            VerticalOptions ="Center">
+            
+            <!--כותרת-->
+            <Label
+                TextColor ="White"
+                Text ="Create Account"
+                FontSize ="24"/>
+        </HorizontalStackLayout>
+
+
+        <VerticalStackLayout
+            Grid.Row =" 1"
+            Grid.Column =" 1">
+            
+            <!--שדה שם פרטי-->
+            <Border
+                Margin =" 0,0,0,10 "
+                Padding =" 10 "
+                Stroke ="#ccc"
+                StrokeShape =" RoundRectangle 8"
+                StrokeThickness =" 1">
+
+                <Entry
+                FontSize =" 18 "
+                Placeholder ="First Name"
+                TextColor ="Wheat"
+                Text =""/>
+            </Border >
+
+            <!--שדה שם משפחה-->
+            <Border
+                Margin =" 0,0,0,10 "
+                Padding =" 10 "
+                Stroke ="#ccc"
+                StrokeShape =" RoundRectangle 8"
+                StrokeThickness =" 1">
+                
+                <Entry
+                    FontSize =" 18 "
+                    Placeholder ="Last Name"
+                    TextColor ="Wheat"
+                    Text =""/>
+            </Border >
+
+            <!--שדה שם דואל-->
+            <Border
+                Margin =" 0,0,0,10 "
+                Padding =" 10 "
+                Stroke ="#ccc"
+                StrokeShape =" RoundRectangle 8"
+                StrokeThickness =" 1">
+
+                <Entry
+                    Keyboard ="Email"
+                    FontSize =" 18 "
+                    Placeholder ="Email"
+                    TextColor ="Wheat"
+                    Text =""/>
+            </Border>
+
+
+            <!--שדה סיסמה-->
+            <Border
+                Margin =" 0,0,0,10"
+                Stroke ="#ccc"
+                StrokeShape =" RoundRectangle 8"
+                StrokeThickness ="1">
+                <Grid
+                    Padding ="10"
+                    ColumnDefinitions ="*,Auto"
+                    VerticalOptions ="Center">  
+                    <Entry
+                        x : Name="PasswordEntry"
+                        IsPassword ="True"
+                        BackgroundColor ="Transparent"
+                        FontSize =" 18 "
+                        Placeholder ="Password"
+                        TextColor ="Wheat"
+                        VerticalOptions ="Center"
+                        Text =""/>
+                    <Button
+                        Margin =" 5,0,0,0 "
+                        Padding =" 0"
+                        BackgroundColor ="Transparent"
+                        FontSize =" 24 "
+                        HorizontalOptions ="End"
+                        TextColor ="White"
+                        VerticalOptions ="Center"
+                        FontFamily =" MaterialSymbolsFont "
+                        Text ="&#xe 8f 5;"
+                        Clicked =" TogglePassordButton "/>
+                </ Grid >
+            </ Border >
