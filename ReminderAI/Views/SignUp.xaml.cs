@@ -35,7 +35,7 @@ public partial class SignUp : ContentPage
         set
         {
             if (_firstName != value )
-{
+            {
                 _firstName = value;
                 OnPropertyChanged();
             }

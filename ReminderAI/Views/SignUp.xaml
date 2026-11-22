@@ -2,16 +2,27 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:ReminderAI.Views"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:DataType="views:SignIn" 
              x:Class="ReminderAI.Views.SignUp"
              Title="SignUp">
+             
     <ContentPage.Background>
         <LinearGradientBrush StartPoint ="0,0" EndPoint ="1,1">
             <GradientStop Offset ="0.0" Color ="#004FF9"/>
             <GradientStop Offset ="1.0" Color ="#FFF94C"/>
         </LinearGradientBrush>
-    </ContentPage.Background >
-    
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType ="Entry">
+            <Setter Property ="TextColor" Value ="Red" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value ="Wheat"/>
+        </Style>
+    </ContentPage.Resources>
+
     <Grid
         RowDefinitions ="*,4*,*"
         ColumnDefinitions ="*,8*,*">
@@ -30,76 +41,68 @@
 
 
         <VerticalStackLayout
-            Grid.Row =" 1"
-            Grid.Column =" 1">
+            Grid.Row ="1"
+            Grid.Column ="1">
             
             <!--שדה שם פרטי-->
             <Border
-                Margin =" 0,0,0,10 "
-                Padding =" 10 "
+                Margin ="0,0,0,10"
+                Padding ="10"
                 Stroke ="#ccc"
-                StrokeShape =" RoundRectangle 8"
-                StrokeThickness =" 1">
+                StrokeShape ="RoundRectangle 8"
+                StrokeThickness ="1">
 
                 <Entry
-                FontSize =" 18 "
+                FontSize ="18"
                 Placeholder ="First Name"
                 TextColor ="Wheat"
-                Text =""/>
-            </Border >
+                Text ="{Binding FirstName}"/>
+            </Border>
 
             <!--שדה שם משפחה-->
             <Border
-                Margin =" 0,0,0,10 "
-                Padding =" 10 "
+                Margin ="0,0,0,10"
+                Padding ="10"
                 Stroke ="#ccc"
-                StrokeShape =" RoundRectangle 8"
-                StrokeThickness =" 1">
+                StrokeShape ="RoundRectangle 8"
+                StrokeThickness ="1">
                 
                 <Entry
-                    FontSize =" 18 "
+                    FontSize ="18"
                     Placeholder ="Last Name"
                     TextColor ="Wheat"
-                    Text =""/>
-            </Border >
+                    Text ="{Binding LastName}"/>
+            </Border>
 
             <!--שדה שם דואל-->
-            <Border
-                Margin =" 0,0,0,10 "
-                Padding =" 10 "
-                Stroke ="#ccc"
-                StrokeShape =" RoundRectangle 8"
-                StrokeThickness =" 1">
+            <Border Grid.Row="2" Style ="{StaticResource FormBorder}">
+                <Entry Style="{StaticResource FormEntry}"
+                        Keyboard ="Email"
+                        Placeholder ="Email"
+                        Text ="{Binding UserEmail}">
 
-                <Entry
-                    Keyboard ="Email"
-                    FontSize =" 18 "
-                    Placeholder ="Email"
-                    TextColor ="Wheat"
-                    Text =""/>
+                    <Entry.Behaviors>
+                        <toolkit:EmailValidationBehavior
+                            InvalidStyle ="{StaticResource InvalidEntryStyle}"
+                            ValidStyle ="{StaticResource ValidEntryStyle}"
+                            Flags ="ValidateOnValueChanged"/>
+                    </Entry.Behaviors>
+                </Entry>
             </Border>
 
 
             <!--שדה סיסמה-->
             <Border
-                Margin ="0,0,0,10"
-                Stroke ="#ccc"
-                StrokeShape ="RoundRectangle 8"
-                StrokeThickness ="1">
-                <Grid
-                    Padding ="10"
-                    ColumnDefinitions ="*,Auto"
-                    VerticalOptions ="Center">  
+                <Grid>
                     <Entry
-                        x:Name="PasswordEntry"
-                        IsPassword ="True"
+                        IsPassword ="{Binding EntryAsPassword}"
                         BackgroundColor ="Transparent"
                         FontSize ="18"
                         Placeholder ="Password"
                         TextColor ="Wheat"
                         VerticalOptions ="Center"
-                        Text =""/>
-                    <Button
+                        Text ="{Binding UserPassword}"/>
+                <Button
                         Margin ="5,0,0,0"
                         Padding ="0"
                         BackgroundColor ="Transparent"
@@ -108,26 +111,25 @@
                         TextColor ="White"
                         VerticalOptions ="Center"
                         FontFamily ="MaterialSymbolsFont"
-                        Text ="&#xe8f5;"
+                        Text ="{Binding PasswordIconCode}"
                         Clicked ="TogglePassordButton"/>
                 </Grid>
             </Border>
-
             <!--שדה מספר נייד-->
             <Border
-                Margin =" 0,0,0,10 "
-                Padding =" 10 "
+                Margin ="0,0,0,10"
+                Padding ="10"
                 Stroke ="#ccc"
-                StrokeShape =" RoundRectangle 8"
-                StrokeThickness =" 1">
+                StrokeShape ="RoundRectangle 8"
+                StrokeThickness ="1">
 
                 <Entry
                     Keyboard ="Telephone"
-                    FontSize =" 18 "
+                    FontSize ="18"
                     Placeholder ="Mobile"
                     TextColor ="Wheat"
-                    Text =""/>  
-            </ Border >
+                    Text ="{Binding Moblie}"/>  
+            </Border>
 
             <!--כפתור כניסה-->
             <Button
@@ -143,17 +145,17 @@
                 VerticalOptions ="Center">
                 
                 <Label
-                    Margin =" 14,0,0,0 "
+                    Margin ="14,0,0,0"
                     VerticalTextAlignment ="Center"
                     TextColor ="White"
                     Text ="Already have an account?"
-                    FontSize =" 16 " />
+                    FontSize ="16"/>
                 
                 <Button
                     BackgroundColor ="Transparent"
-                    FontSize =" 16 "
-                    TextColor =" BlueViolet "
-                    Text =" SignIn "/>
+                    FontSize ="16"
+                    TextColor ="BlueViolet"
+                    Text ="SignIn"/>
             
             </HorizontalStackLayout>
         </VerticalStackLayout>
