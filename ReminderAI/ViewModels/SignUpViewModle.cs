@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CommunityToolkit.Maui.Alerts;
+using CommunityToolkit.Maui.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
+using ReminderAI.Helpers;
+using System.Windows.Input;
 
 namespace ReminderAI.ViewModels
 {
-    internal class SignUpViewModle
+    public class SignUpViewModel : ObservableObject
     {
         private string? _firstName;
         private string? _lastName;
@@ -16,7 +16,43 @@ namespace ReminderAI.ViewModels
         private bool _entryAsPassword;
         private string? _passwordIconCode;
 
-        public string FirstName
+        public ICommand ShowPasswordCommand { get; }
+        public ICommand SignUpCommand { get; }
+
+        public SignUpViewModel()
+        {
+            EntryAsPassword = true;
+            PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
+            ShowPasswordCommand = new Command(TogglePasswordButton);
+            SignUpCommand = new Command(SignUp, Validate);
+        }
+
+        private void TogglePasswordButton()
+        {
+            PasswordIconCode = EntryAsPassword ? FontHelper.OPEN_EYE_ICON : FontHelper.CLOSED_EYE_ICON;
+            EntryAsPassword = !EntryAsPassword;
+        }
+
+        private async void SignUp()
+        {
+            // Register user into DB
+            // Save User to Current User
+            // Go to Main Page
+            await Toast.Make("SignUp new user", ToastDuration.Short, 14).Show();
+        }
+
+        private bool Validate()
+        {
+            var fnameOK = !string.IsNullOrEmpty(FirstName);
+            var lnameOK = !string.IsNullOrEmpty(LastName);
+            var emailOK = !string.IsNullOrEmpty(UserEmail);
+            var passOK = !string.IsNullOrEmpty(UserPassword) && UserPassword.Length > 5;
+            var mobileOK = !string.IsNullOrEmpty(Mobile) && Mobile.Length == 10;
+
+            return fnameOK && lnameOK && emailOK && passOK && mobileOK;
+        }
+
+        public string? FirstName
         {
             get => _firstName;
             set
@@ -25,10 +61,12 @@ namespace ReminderAI.ViewModels
                 {
                     _firstName = value;
                     OnPropertyChanged();
+                    (SignUpCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
-        public string LastName
+
+        public string? LastName
         {
             get => _lastName;
             set
@@ -37,11 +75,12 @@ namespace ReminderAI.ViewModels
                 {
                     _lastName = value;
                     OnPropertyChanged();
-                    (SignInCommand as Command)!.ChangeCanExecute();
+                    (SignUpCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
-        public string UserEmail
+
+        public string? UserEmail
         {
             get => _email;
             set
@@ -50,11 +89,12 @@ namespace ReminderAI.ViewModels
                 {
                     _email = value;
                     OnPropertyChanged();
-                    (SignInCommand as Command)!.ChangeCanExecute();
+                    (SignUpCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
-        public string UserPassword
+
+        public string? UserPassword
         {
             get => _password;
             set
@@ -63,11 +103,12 @@ namespace ReminderAI.ViewModels
                 {
                     _password = value;
                     OnPropertyChanged(nameof(UserPassword));
-                    (SignInCommand as Command)!.ChangeCanExecute();
+                    (SignUpCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
-        public string Mobile
+
+        public string? Mobile
         {
             get => _mobile;
             set
@@ -76,10 +117,11 @@ namespace ReminderAI.ViewModels
                 {
                     _mobile = value;
                     OnPropertyChanged();
-                    (SignInCommand as Command)!.ChangeCanExecute();
+                    (SignUpCommand as Command)!.ChangeCanExecute();
                 }
             }
         }
+
         public bool EntryAsPassword
         {
             get => _entryAsPassword;
@@ -93,7 +135,7 @@ namespace ReminderAI.ViewModels
             }
         }
 
-        public string PasswordIconCode
+        public string? PasswordIconCode
         {
             get => _passwordIconCode;
             set
@@ -105,6 +147,5 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-        public bool IsSignInButtonEnabled
     }
 }
