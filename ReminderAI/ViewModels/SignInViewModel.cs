@@ -7,11 +7,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ReminderAI.ViewModels
 {
-    internal class SignInViewModel : ObservableObject
+    public partial class SignInViewModel : ObservableObject
     {
+        INavigation _navigation;
         private bool _entryAsPassword;
         private string _userName;
         private string _password;
@@ -124,8 +126,8 @@ namespace ReminderAI.ViewModels
         public ICommand SignInCommand { get; }
 
 
-        //Methods
-        public SignInViewModel()
+        #region Methods
+        public SignInViewModel(INavigation navigation)
         {
             ShowPasswordCommand = new Command(OnTogglePasswordButton_Clicked);
             //ShowPasswordCommand= new Command(() =>
@@ -142,12 +144,20 @@ namespace ReminderAI.ViewModels
             TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
             EntryAsPassword = true; // Set the initial state of the Entry as password
             _dBMokup = new DBMokup();
+            _navigation = navigation;
 
-            if(_isDebugMode)
+            if (_isDebugMode)
             {
                 UserName = "yonatan";
                 UserPassword = "password123";
             }             
+        }
+
+        [RelayCommand]
+        private async Task GoToSignUp()
+        {
+            // Navigate to the SignUp page
+            await _navigation.PushAsync(new Views.SignUp());
         }
 
         void OnTogglePasswordButton_Clicked()
@@ -177,5 +187,6 @@ namespace ReminderAI.ViewModels
         {
             return !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(UserPassword);
         }
+        #endregion
     }
 }

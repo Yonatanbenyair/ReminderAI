@@ -6,10 +6,11 @@ namespace ReminderAI.Views;
 public partial class SignIn : ContentPage
 {
 	
-
+	INavigation
     public SignIn()
 	{
+		
 		InitializeComponent();
-		BindingContext = new SignInViewModel();
+		BindingContext = new SignInViewModel(this.Navigation);
 	}   
 }

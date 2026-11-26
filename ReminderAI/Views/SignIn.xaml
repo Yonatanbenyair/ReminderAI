@@ -85,6 +85,20 @@
             TextColor="Black"
             Command="{Binding TogglePasswordCommand}"/>
 
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <Label
+                VerticalOptions="Center"
+                Text="Dont have an account?">
+            </Label>
+                <Button
+                Background="Transparent"
+                Text="SignUp"
+                Command ="{Binding GoToSignUpCommand}">
+                </Button>
+        </HorizontalStackLayout>
+        
         <Label
             x:Name="errorLbl"
             FontSize="45"

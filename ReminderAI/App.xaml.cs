@@ -10,7 +10,8 @@ namespace ReminderAI
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new SignUp());
+            var navPage = new NavigationPage(new SignUp());
+            return new Window(navPage);
         }
     }
 }
