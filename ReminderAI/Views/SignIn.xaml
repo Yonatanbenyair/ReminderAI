@@ -83,7 +83,7 @@
             HeightRequest="50"
             Text="חיבור"
             TextColor="Black"
-            Command="{Binding TogglePasswordCommand}"/>
+            Command="{Binding SignInCommand}"/>
 
         <HorizontalStackLayout
             HorizontalOptions="Center"

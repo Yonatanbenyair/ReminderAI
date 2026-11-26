@@ -5,8 +5,6 @@ namespace ReminderAI.Views;
 
 public partial class SignIn : ContentPage
 {
-	
-	INavigation
     public SignIn()
 	{
 		
