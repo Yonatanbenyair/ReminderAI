@@ -19,7 +19,7 @@ namespace ReminderAI.ViewModels
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignUpCommand { get; }
 
-        public SignUpViewModel()
+        public SignUpViewModel(INavigation navigation)
         {
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.CLOSED_EYE_ICON;

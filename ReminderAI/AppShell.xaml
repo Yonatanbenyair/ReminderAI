@@ -6,9 +6,27 @@
     xmlns:local="clr-namespace:ReminderAI"
     Title="ReminderAI">
 
-    <ShellContent
+    <!--<ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+        Route="MainPage" />-->
+    
+    <FlyoutItem Title="Home" Icon="homeai.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="FirstPage" Icon="radioai.png">
+        <ShellContent
+            Title="SecondPage"
+            ContentTemplate="{DataTemplate local:FirstPage}"
+            Route="FirstPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="SecondPage" Icon="menuai.png">
+        <ShellContent
+            Title ="SecondPage"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage"/>
+    </FlyoutItem>
 </Shell>

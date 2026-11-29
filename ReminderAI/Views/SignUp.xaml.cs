@@ -10,7 +10,7 @@ public partial class SignUp : ContentPage
     public SignUp()
     {
         InitializeComponent();
-        BindingContext = new SignUpViewModel();
+        BindingContext = new SignUpViewModel(this.Navigation);
     }
 }
 //private string? _firstName;

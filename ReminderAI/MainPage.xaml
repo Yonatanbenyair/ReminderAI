@@ -5,6 +5,9 @@
 
 
     <VerticalStackLayout>
-
+        <Label
+            Text="Welcome to ReminderAI!"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1"/>
     </VerticalStackLayout>
 </ContentPage>
