@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:views="clr-namespace:ReminderAI.ViewModels"
-             x:Class="ReminderAI.Views.SignIn"
-             x:DataType="views:SignInViewModel"
-             Title="SignIn">
-    
-    
-    
+<ContentPage
+    x:Class="ReminderAI.Views.SignIn"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ReminderAI.ViewModels"
+    Title="SignIn"
+    x:DataType="views:SignInViewModel">
+
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="LightCyan"/>
-            <GradientStop Offset="0.5" Color="#3a7bd5"/>
-            <GradientStop Offset="1.0" Color="Purple"/>
+            <GradientStop Offset="0.0" Color="LightCyan" />
+            <GradientStop Offset="0.5" Color="#3a7bd5" />
+            <GradientStop Offset="1.0" Color="Purple" />
         </LinearGradientBrush>
     </ContentPage.Background>
 
@@ -21,13 +20,13 @@
         Spacing="25"
         VerticalOptions="Center">
 
-        <!-- כותרת -->
+        <!--  Page Header  -->
         <Label
             FontAttributes="Bold"
             FontSize="25"
-            VerticalOptions="Center"
             Text="כניסה"
-            TextColor="Black"/>
+            TextColor="Black"
+            VerticalOptions="Center" />
 
         <Border
             Padding="10"
@@ -35,13 +34,13 @@
             StrokeShape="RoundRectangle 8"
             StrokeThickness="1">
             <Entry
-                Text="{Binding UserName}"
-                Keyboard="Email"
                 FontSize="18"
+                Keyboard="Email"
                 Placeholder="Email"
                 PlaceholderColor="Black"
-                TextColor="Black"
-                ReturnType="Go"/>
+                ReturnType="Go"
+                Text="{Binding UserName}"
+                TextColor="Black" />
         </Border>
 
         <Border
@@ -53,58 +52,54 @@
                 ColumnDefinitions="*,Auto"
                 VerticalOptions="Center">
                 <Entry
-                    Text="{Binding UserPassword}"
                     Grid.Column="0"
                     BackgroundColor="Transparent"
                     FontSize="18"
                     IsPassword="{Binding EntryAsPassword}"
                     Placeholder="סיסמה"
-                    TextColor="Black"
                     PlaceholderColor="Black"
-                    VerticalOptions="Center"/>
+                    Text="{Binding UserPassword}"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
                 <Button
                     Grid.Column="1"
                     Margin="5,0,0,0"
                     Padding="0"
                     BackgroundColor="Transparent"
+                    Command="{Binding ShowPasswordCommand}"
+                    FontFamily="MyMaterialIcons"
                     FontSize="24"
                     HorizontalOptions="End"
                     Text="{Binding TogglePasswordButtonText}"
-                    FontFamily="MyMaterialIcons"
                     TextColor="White"
-                    VerticalOptions="Center"                  
-                    Command="{Binding ShowPasswordCommand}"/>
+                    VerticalOptions="Center" />
             </Grid>
         </Border>
 
         <Button
+            Command="{Binding SignInCommand}"
             CornerRadius="8"
             FontSize="18"
             HeightRequest="50"
             Text="חיבור"
-            TextColor="Black"
-            Command="{Binding SignInCommand}"/>
+            TextColor="Black" />
 
-        <HorizontalStackLayout
-            HorizontalOptions="Center"
-            VerticalOptions="Center">
-            <Label
-                VerticalOptions="Center"
-                Text="Dont have an account?">
-            </Label>
-                <Button
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Text="Dont have an account?" VerticalOptions="Center" />
+            <Button
                 Background="Transparent"
-                Text="SignUp"
-                Command ="{Binding GoToSignUpCommand}">
-                </Button>
+                Command="{Binding GoToSignUpCommand}"
+                Text="SignUp" />
         </HorizontalStackLayout>
-        
+
         <Label
             x:Name="errorLbl"
             FontSize="45"
             HorizontalTextAlignment="Center"
             IsVisible="False"
             Text="שגיאה"
-            TextColor="Red"/>
+            TextColor="Red" />
     </VerticalStackLayout>
+
+
 </ContentPage>

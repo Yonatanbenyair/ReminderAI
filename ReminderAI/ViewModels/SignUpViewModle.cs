@@ -1,12 +1,13 @@
 ﻿using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using ReminderAI.Helpers;
 using System.Windows.Input;
 
 namespace ReminderAI.ViewModels
 {
-    public class SignUpViewModel : ObservableObject
+    public partial class SignUpViewModel : ObservableObject
     {
         private string? _firstName;
         private string? _lastName;
@@ -15,12 +16,14 @@ namespace ReminderAI.ViewModels
         private string? _mobile;
         private bool _entryAsPassword;
         private string? _passwordIconCode;
+        private INavigation _navigation;
 
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignUpCommand { get; }
 
         public SignUpViewModel(INavigation navigation)
         {
+            _navigation = navigation;
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
             ShowPasswordCommand = new Command(TogglePasswordButton);
@@ -50,6 +53,13 @@ namespace ReminderAI.ViewModels
             var mobileOK = !string.IsNullOrEmpty(Mobile) && Mobile.Length == 10;
 
             return fnameOK && lnameOK && emailOK && passOK && mobileOK;
+        }
+
+        [RelayCommand]
+        private async Task GoToSignIn()
+        {
+            // Navigate to the SignUp page
+            await _navigation.PushAsync(new Views.SignIn());
         }
 
         public string? FirstName

@@ -23,8 +23,8 @@ namespace ReminderAI.ViewModels
         private Color _messageColor;
         private string _togglePasswordButtonText;
         private DBMokup? _dBMokup;
-        
 
+        #region Properties
         public string TogglePasswordButtonText
         {
             get => _togglePasswordButtonText;
@@ -37,9 +37,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
-       
-
         public string UserName
         {
             get => _userName;
@@ -53,7 +50,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
         public bool EntryAsPassword
         {
             get => _entryAsPassword;
@@ -66,7 +62,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
         public string UserPassword
         {
             get => _password;
@@ -80,7 +75,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
         public bool IsMessageLableVisible
         {
             get => _isMessageLableVisible;
@@ -93,7 +87,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
         public string MessageText
         {
             get => _messageText;
@@ -106,7 +99,6 @@ namespace ReminderAI.ViewModels
                 }
             }
         }
-
         public Color MessageColor
         {
             get => _messageColor;
@@ -124,7 +116,7 @@ namespace ReminderAI.ViewModels
         // ICommand properties for the buttons
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignInCommand { get; }
-
+        #endregion
 
         #region Methods
         public SignInViewModel(INavigation navigation)
